@@ -1,0 +1,644 @@
+{
+  "version": "1.0.0",
+  "domain": "Huduma Centre Kenya — Bilingual Citizen Service Routing & Document Eligibility",
+  "conflictResolutionStrategy": [
+    "1. Refractory Elimination (prevent duplicate rule firing in same cycle)",
+    "2. Specificity Ordering (highest number of compound premise conditions first)",
+    "3. Priority & Certainty Factor Magnitude (|CF| descending)",
+    "4. Declaration Order Tie-Breaker"
+  ],
+  "counters": {
+    "NRB": {
+      "id": "NRB",
+      "deskNumber": "Counter 01",
+      "name": "National Registration Bureau",
+      "swahiliName": "Usajili wa Vitambulisho",
+      "color": "#10b981",
+      "position": { "x": -6.5, "y": 0, "z": -5.5 },
+      "feeRange": "KES 0 (First Time) / KES 1,000 (Replacement)"
+    },
+    "KRA": {
+      "id": "KRA",
+      "deskNumber": "Counter 02",
+      "name": "Kenya Revenue Authority",
+      "swahiliName": "Mamlaka ya Ushuru (iTax)",
+      "color": "#ef4444",
+      "position": { "x": -3.2, "y": 0, "z": -7.2 },
+      "feeRange": "KES 0 (Free e-Service)"
+    },
+    "NTSA": {
+      "id": "NTSA",
+      "deskNumber": "Counter 03",
+      "name": "National Transport & Safety Authority",
+      "swahiliName": "Mamlaka ya Usafiri (TIMS)",
+      "color": "#f59e0b",
+      "position": { "x": 0, "y": 0, "z": -7.8 },
+      "feeRange": "KES 600 – 3,050 (eCitizen)"
+    },
+    "DCI": {
+      "id": "DCI",
+      "deskNumber": "Counter 04",
+      "name": "Directorate of Criminal Investigations",
+      "swahiliName": "Cheti cha Mwenendo Mwema",
+      "color": "#3b82f6",
+      "position": { "x": 3.2, "y": 0, "z": -7.2 },
+      "feeRange": "KES 1,050 (eCitizen)"
+    },
+    "SHA": {
+      "id": "SHA",
+      "deskNumber": "Counter 05",
+      "name": "Social Health Authority",
+      "swahiliName": "Mamlaka ya Bima ya Afya",
+      "color": "#14b8a6",
+      "position": { "x": 6.5, "y": 0, "z": -5.5 },
+      "feeRange": "Free Registration / Statutory Tier"
+    }
+  },
+  "slotQuestions": {
+    "has_ob_abstract": {
+      "fact": "has_ob_abstract",
+      "label": "Police OB Abstract",
+      "en": "Do you have a Police OB Abstract for your lost or stolen document?",
+      "sw": "Je, una Police OB Abstract (ripoti ya polisi) ya kuthibitisha upotevu?",
+      "yesHint": "Yes, I have OB Abstract (Ndiyo, nina OB)",
+      "noHint": "No, I don't have it yet (Sina bado)"
+    },
+    "has_birth_certificate": {
+      "fact": "has_birth_certificate",
+      "label": "Birth Certificate",
+      "en": "Have you brought your original Birth Certificate (Cheti cha Kuzaliwa)?",
+      "sw": "Je, umebeba Cheti chako halisi cha Kuzaliwa?",
+      "yesHint": "Yes, I have my Birth Certificate",
+      "noHint": "No, I don't have it"
+    },
+    "has_parent_id": {
+      "fact": "has_parent_id",
+      "label": "Parent's National ID",
+      "en": "Do you have a copy or original of at least one Parent's National ID?",
+      "sw": "Je, una nakala ya Kitambulisho cha Mzazi wako?",
+      "yesHint": "Yes, I have Parent's ID",
+      "noHint": "No, I don't have Parent's ID"
+    },
+    "age_18_plus": {
+      "fact": "age_18_plus",
+      "label": "Age 18+ Verification",
+      "en": "Are you 18 years of age or older?",
+      "sw": "Je, umetimiza umri wa miaka 18 au zaidi?",
+      "yesHint": "Yes, I am 18 or older",
+      "noHint": "No, under 18"
+    },
+    "has_national_id": {
+      "fact": "has_national_id",
+      "label": "Original National ID",
+      "en": "Do you have your original Kenyan National ID card with you today?",
+      "sw": "Je, una Kitambulisho chako halisi cha Taifa leo?",
+      "yesHint": "Yes, I have my National ID",
+      "noHint": "No, I don't have my ID"
+    },
+    "has_old_id": {
+      "fact": "has_old_id",
+      "label": "Damaged/Old ID Card",
+      "en": "Do you have the damaged or old ID card with you for surrender?",
+      "sw": "Je, umebeba hicho kitambulisho kilichoharibika au cha zamani?",
+      "yesHint": "Yes, I brought the damaged ID",
+      "noHint": "No, it is missing"
+    },
+    "has_old_dl": {
+      "fact": "has_old_dl",
+      "label": "Previous Driving Licence",
+      "en": "Do you have your expired or old Driving Licence (or DL number)?",
+      "sw": "Je, una Leseni yako ya zamani ya Udreva?",
+      "yesHint": "Yes, I have my old DL",
+      "noHint": "No, it is lost"
+    },
+    "has_ecitizen_account": {
+      "fact": "has_ecitizen_account",
+      "label": "eCitizen Account",
+      "en": "Do you have an active eCitizen account for fee payment and booking?",
+      "sw": "Je, una akaunti ya eCitizen kwa malipo na uhakiki?",
+      "yesHint": "Yes, eCitizen is active",
+      "noHint": "No, I need assistance creating one"
+    },
+    "knows_id_number": {
+      "fact": "knows_id_number",
+      "label": "ID Number / Waiting Slip",
+      "en": "Do you know your National ID number or have your waiting slip?",
+      "sw": "Je, unajua namba yako ya Kitambulisho au una waiting slip?",
+      "yesHint": "Yes, I know my ID number",
+      "noHint": "No, I don't know it"
+    }
+  },
+  "goals": {
+    "NRB_ID_REPLACE": {
+      "agency": "NRB",
+      "title": "National ID Replacement (Lost / Stolen / Damaged)",
+      "swTitle": "Kubadilisha Kitambulisho Kilichopotea au Kuharibika",
+      "requiredSlots": ["has_ob_abstract", "knows_id_number"],
+      "adviceReady": "Proceed to Counter 01 (NRB). Present your Police OB Abstract and ID number for biometric verification and Maisha Card replacement (KES 1,000).",
+      "adviceBlocked": "Pre-check incomplete: Visit the nearest Kenya Police Station to obtain an OB Abstract before biometric capture at Counter 01 (NRB)."
+    },
+    "NRB_ID_FIRST": {
+      "agency": "NRB",
+      "title": "First-Time National ID Application",
+      "swTitle": "Maombi ya Kitambulisho kwa Mara ya Kwanza",
+      "requiredSlots": ["age_18_plus", "has_birth_certificate", "has_parent_id"],
+      "adviceReady": "Proceed to Counter 01 (NRB) Registration Desk with your original Birth Certificate and Parent's ID for vetting and fingerprint capture (Free).",
+      "adviceBlocked": "Missing prerequisite documents or age eligibility: First-time NRB registration requires age 18+, original Birth Certificate, and Parent's ID."
+    },
+    "NRB_ID_COLLECT": {
+      "agency": "NRB",
+      "title": "National ID Status & Collection",
+      "swTitle": "Kuchukua au Kukagua Kitambulisho",
+      "requiredSlots": ["knows_id_number"],
+      "adviceReady": "Proceed to Counter 01 (NRB) Collection Window with your waiting slip or ID serial number.",
+      "adviceBlocked": "Bring your original NRB waiting slip or confirm your application serial number at Counter 01."
+    },
+    "KRA_PIN_REG": {
+      "agency": "KRA",
+      "title": "New KRA iTax PIN Registration",
+      "swTitle": "Usajili Mpya wa Namba ya Ushuru (KRA PIN)",
+      "requiredSlots": ["has_national_id"],
+      "adviceReady": "Proceed to Counter 02 (KRA). Present your original National ID, active email address, and mobile phone for instant iTax PIN generation.",
+      "adviceBlocked": "An original Kenyan National ID is mandatory before Counter 02 (KRA) can issue an individual KRA PIN."
+    },
+    "KRA_TAX_COMPLIANCE": {
+      "agency": "KRA",
+      "title": "KRA Nil Returns, PIN Retrieval & iTax Update",
+      "swTitle": "Kufaili Returns, Kurejesha PIN au Sasisho la iTax",
+      "requiredSlots": ["has_national_id"],
+      "adviceReady": "Proceed to Counter 02 (KRA) iTax Support Desk with your National ID for PIN recovery, email reset, or Nil Return filing.",
+      "adviceBlocked": "Bring your original National ID to Counter 02 (KRA) for identity verification before modifying iTax credentials."
+    },
+    "NTSA_DL_RENEW": {
+      "agency": "NTSA",
+      "title": "NTSA Smart Driving Licence Renewal",
+      "swTitle": "Kusahihisha / Ku-renew Leseni ya Udreva (NTSA)",
+      "requiredSlots": ["has_national_id", "has_old_dl", "has_ecitizen_account"],
+      "adviceReady": "Proceed to Counter 03 (NTSA). Your National ID, previous DL, and eCitizen account satisfy TIMS Smart DL renewal requirements.",
+      "adviceBlocked": "Ensure you have your National ID, previous DL details (or OB if lost), and an active eCitizen login before Counter 03 (NTSA)."
+    },
+    "NTSA_VEHICLE_PSV": {
+      "agency": "NTSA",
+      "title": "NTSA Vehicle Transfer, Logbook & PSV Services",
+      "swTitle": "Huduma za Logbook, Uhamisho wa Gari na PSV",
+      "requiredSlots": ["has_national_id", "has_ecitizen_account"],
+      "adviceReady": "Proceed to Counter 03 (NTSA) TIMS Desk with your National ID and eCitizen account to authorize logbook or PSV processing.",
+      "adviceBlocked": "Counter 03 (NTSA) requires your original National ID and active eCitizen verification for TIMS vehicle transfers."
+    },
+    "DCI_GOOD_CONDUCT": {
+      "agency": "DCI",
+      "title": "DCI Certificate of Good Conduct (PCC)",
+      "swTitle": "Cheti cha Mwenendo Mwema (Good Conduct)",
+      "requiredSlots": ["has_national_id", "has_ecitizen_account"],
+      "adviceReady": "Proceed to Counter 04 (DCI) Biometric Booth with your original National ID and printed eCitizen invoice for 10-print fingerprint capture.",
+      "adviceBlocked": "DCI fingerprint capture at Counter 04 requires your original National ID and an eCitizen payment reference (KES 1,050)."
+    },
+    "SHA_HEALTH_REG": {
+      "agency": "SHA",
+      "title": "SHA / SHIF Social Health Authority Registration",
+      "swTitle": "Usajili na Sasisho la Bima ya Afya (SHA)",
+      "requiredSlots": ["has_national_id"],
+      "adviceReady": "Proceed to Counter 05 (SHA) Member Desk with your National ID to register or update your household health insurance profile.",
+      "adviceBlocked": "Bring your original National ID (and dependant Birth Certificates if adding family) to Counter 05 (SHA)."
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "name": "Lost or Stolen National ID Routing",
+      "category": "INTENT_ROUTING",
+      "priority": 95,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "is_lost_or_stolen", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_REPLACE" },
+      "explanation": "Citizen references National ID combined with loss/theft morphology (e.g., imepotea, imeibiwa, lost) -> Route to NRB Replacement."
+    },
+    {
+      "id": "R02",
+      "name": "Damaged National ID Replacement",
+      "category": "INTENT_ROUTING",
+      "priority": 92,
+      "cf": 0.91,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "is_damaged", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_REPLACE" },
+      "explanation": "Citizen reports damaged/broken ID (imeharibika/damaged) -> Route to NRB Replacement."
+    },
+    {
+      "id": "R03",
+      "name": "Code-Switched ID Renew/Replace Intent",
+      "category": "INTENT_ROUTING",
+      "priority": 88,
+      "cf": 0.87,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "intent_renew_or_replace", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_REPLACE" },
+      "explanation": "Citizen requests ID renewal/replacement (ku-renew/kubadilisha ID) -> Route to NRB Replacement."
+    },
+    {
+      "id": "R04",
+      "name": "First-Time National ID Application",
+      "category": "INTENT_ROUTING",
+      "priority": 93,
+      "cf": 0.92,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "intent_new_or_first_time", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_FIRST" },
+      "explanation": "Citizen requests first-time or new National ID (mara ya kwanza/mpya/first time) -> Route to NRB First-Time Desk."
+    },
+    {
+      "id": "R05",
+      "name": "Birth Certificate + Parent ID Implies First ID",
+      "category": "INTENT_ROUTING",
+      "priority": 86,
+      "cf": 0.85,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "has_birth_certificate", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_FIRST" },
+      "explanation": "National ID query accompanied by Birth Certificate -> Strong indicator of First-Time ID Registration."
+    },
+    {
+      "id": "R06",
+      "name": "National ID Collection & Status Inquiry",
+      "category": "INTENT_ROUTING",
+      "priority": 90,
+      "cf": 0.89,
+      "conditions": [
+        { "fact": "mentions_national_id", "op": "==", "value": true },
+        { "fact": "intent_collect_or_status", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_COLLECT" },
+      "explanation": "Citizen asks to collect or check ID readiness (kuchukua/kuangalia/collect) -> Route to NRB Collection."
+    },
+    {
+      "id": "R07",
+      "name": "Direct NRB Agency Mention Fallback",
+      "category": "INTENT_ROUTING",
+      "priority": 70,
+      "cf": 0.72,
+      "conditions": [
+        { "fact": "mentions_agency_nrb", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_COLLECT" },
+      "explanation": "Direct mention of NRB agency -> Default NRB service routing."
+    },
+    {
+      "id": "R08",
+      "name": "New KRA PIN Registration",
+      "category": "INTENT_ROUTING",
+      "priority": 92,
+      "cf": 0.93,
+      "conditions": [
+        { "fact": "mentions_kra_pin", "op": "==", "value": true },
+        { "fact": "intent_new_or_first_time", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "KRA_PIN_REG" },
+      "explanation": "KRA PIN + new registration intent (kusajili/apply/new PIN) -> Route to KRA Counter 02."
+    },
+    {
+      "id": "R09",
+      "name": "KRA Tax Returns & Compliance Filing",
+      "category": "INTENT_ROUTING",
+      "priority": 94,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "mentions_tax_returns", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "KRA_TAX_COMPLIANCE" },
+      "explanation": "Reference to filing nil returns or tax compliance -> Route to KRA iTax Support Desk."
+    },
+    {
+      "id": "R10",
+      "name": "Lost or Forgotten KRA PIN Retrieval",
+      "category": "INTENT_ROUTING",
+      "priority": 91,
+      "cf": 0.90,
+      "conditions": [
+        { "fact": "mentions_kra_pin", "op": "==", "value": true },
+        { "fact": "is_lost_or_stolen", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "KRA_TAX_COMPLIANCE" },
+      "explanation": "Lost/forgotten KRA PIN query -> Route to KRA PIN Retrieval & iTax Reset."
+    },
+    {
+      "id": "R11",
+      "name": "KRA Agency or PIN General Routing",
+      "category": "INTENT_ROUTING",
+      "priority": 75,
+      "cf": 0.78,
+      "conditions": [
+        { "fact": "mentions_kra_pin", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "KRA_PIN_REG" },
+      "explanation": "General KRA PIN reference -> Route to KRA Desk."
+    },
+    {
+      "id": "R12",
+      "name": "KRA Agency Direct Mention",
+      "category": "INTENT_ROUTING",
+      "priority": 72,
+      "cf": 0.74,
+      "conditions": [
+        { "fact": "mentions_agency_kra", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "KRA_TAX_COMPLIANCE" },
+      "explanation": "Direct mention of KRA/iTax/ushuru -> Route to KRA Desk."
+    },
+    {
+      "id": "R13",
+      "name": "NTSA Expired Driving Licence Renewal",
+      "category": "INTENT_ROUTING",
+      "priority": 95,
+      "cf": 0.95,
+      "conditions": [
+        { "fact": "mentions_driving_licence", "op": "==", "value": true },
+        { "fact": "is_expired", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NTSA_DL_RENEW" },
+      "explanation": "Driving Licence + expired morphology (imeisha muda/expired) -> Route to NTSA Smart DL Renewal."
+    },
+    {
+      "id": "R14",
+      "name": "NTSA Driving Licence Renew/Replace",
+      "category": "INTENT_ROUTING",
+      "priority": 93,
+      "cf": 0.92,
+      "conditions": [
+        { "fact": "mentions_driving_licence", "op": "==", "value": true },
+        { "fact": "intent_renew_or_replace", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NTSA_DL_RENEW" },
+      "explanation": "Driving Licence + renew/replace verb -> Route to NTSA Counter 03."
+    },
+    {
+      "id": "R15",
+      "name": "NTSA General Driving Licence Query",
+      "category": "INTENT_ROUTING",
+      "priority": 78,
+      "cf": 0.82,
+      "conditions": [
+        { "fact": "mentions_driving_licence", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NTSA_DL_RENEW" },
+      "explanation": "Driving Licence / leseni entity detected -> Route to NTSA Counter 03."
+    },
+    {
+      "id": "R16",
+      "name": "NTSA Vehicle Transfer & Logbook Service",
+      "category": "INTENT_ROUTING",
+      "priority": 90,
+      "cf": 0.90,
+      "conditions": [
+        { "fact": "mentions_vehicle_service", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NTSA_VEHICLE_PSV" },
+      "explanation": "Vehicle/logbook/gari service entity detected -> Route to NTSA TIMS Desk."
+    },
+    {
+      "id": "R17",
+      "name": "DCI Good Conduct Certificate Request",
+      "category": "INTENT_ROUTING",
+      "priority": 94,
+      "cf": 0.95,
+      "conditions": [
+        { "fact": "mentions_good_conduct", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "DCI_GOOD_CONDUCT" },
+      "explanation": "Good Conduct / PCC / tabia nzuri entity detected -> Route to DCI Counter 04."
+    },
+    {
+      "id": "R18",
+      "name": "DCI Fingerprints & Biometrics Routing",
+      "category": "INTENT_ROUTING",
+      "priority": 88,
+      "cf": 0.87,
+      "conditions": [
+        { "fact": "mentions_agency_dci", "op": "==", "value": true },
+        { "fact": "mentions_biometrics", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "DCI_GOOD_CONDUCT" },
+      "explanation": "DCI + fingerprints (alama za vidole) -> Route to DCI Good Conduct Biometric Booth."
+    },
+    {
+      "id": "R19",
+      "name": "DCI Agency Direct Mention",
+      "category": "INTENT_ROUTING",
+      "priority": 74,
+      "cf": 0.80,
+      "conditions": [
+        { "fact": "mentions_agency_dci", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "DCI_GOOD_CONDUCT" },
+      "explanation": "Direct mention of DCI -> Route to DCI Counter 04."
+    },
+    {
+      "id": "R20",
+      "name": "SHA / NHIF Health Insurance Registration",
+      "category": "INTENT_ROUTING",
+      "priority": 93,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "mentions_agency_sha", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "SHA_HEALTH_REG" },
+      "explanation": "SHA/SHIF/NHIF/bima ya afya entity detected -> Route to SHA Counter 05."
+    },
+    {
+      "id": "R21",
+      "name": "TF-IDF Fallback Boost for NRB Replacement",
+      "category": "TFIDF_FALLBACK",
+      "priority": 60,
+      "cf": 0.68,
+      "conditions": [
+        { "fact": "tfidf_top_nrb_id_replace", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "NRB_ID_REPLACE" },
+      "explanation": "TF-IDF Cosine similarity indicates NRB ID Replacement intent."
+    },
+    {
+      "id": "R22",
+      "name": "TF-IDF Fallback Boost for DCI Good Conduct",
+      "category": "TFIDF_FALLBACK",
+      "priority": 60,
+      "cf": 0.68,
+      "conditions": [
+        { "fact": "tfidf_top_dci_good_conduct", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "service_goal", "value": "DCI_GOOD_CONDUCT" },
+      "explanation": "TF-IDF Cosine similarity indicates DCI Good Conduct intent."
+    },
+    {
+      "id": "R23",
+      "name": "NRB Replacement Full Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 96,
+      "cf": 0.96,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_REPLACE" },
+        { "fact": "has_ob_abstract", "op": "==", "value": true },
+        { "fact": "knows_id_number", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "Lost/damaged ID replacement verified: Police OB Abstract and ID number confirmed."
+    },
+    {
+      "id": "R24",
+      "name": "NRB Replacement Blocked Without OB Abstract",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 98,
+      "cf": -0.95,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_REPLACE" },
+        { "fact": "has_ob_abstract", "op": "==", "value": false }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "BLOCKED" },
+      "explanation": "Negative constraint: Cannot process lost National ID replacement without a Police OB Abstract."
+    },
+    {
+      "id": "R25",
+      "name": "Damaged ID Surrender Exception (No OB Needed)",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 97,
+      "cf": 0.92,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_REPLACE" },
+        { "fact": "is_damaged", "op": "==", "value": true },
+        { "fact": "has_old_id", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "Damaged physical ID card presented for surrender satisfies NRB replacement without OB Abstract."
+    },
+    {
+      "id": "R26",
+      "name": "First-Time ID Full Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 96,
+      "cf": 0.95,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_FIRST" },
+        { "fact": "age_18_plus", "op": "==", "value": true },
+        { "fact": "has_birth_certificate", "op": "==", "value": true },
+        { "fact": "has_parent_id", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "First-time ID verified: Applicant is 18+, holds original Birth Certificate and Parent ID."
+    },
+    {
+      "id": "R27",
+      "name": "First-Time ID Blocked Under 18",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 99,
+      "cf": -0.98,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_FIRST" },
+        { "fact": "age_18_plus", "op": "==", "value": false }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "BLOCKED" },
+      "explanation": "Statutory block under Registration of Persons Act: Applicant must be at least 18 years old."
+    },
+    {
+      "id": "R28",
+      "name": "First-Time ID Blocked Without Birth Certificate",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 97,
+      "cf": -0.92,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NRB_ID_FIRST" },
+        { "fact": "has_birth_certificate", "op": "==", "value": false }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "BLOCKED" },
+      "explanation": "Missing prerequisite: Original Birth Certificate is required for first-time NRB vetting."
+    },
+    {
+      "id": "R29",
+      "name": "KRA PIN & Returns Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 95,
+      "cf": 0.95,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "KRA_PIN_REG" },
+        { "fact": "has_national_id", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "KRA iTax PIN registration approved: Original National ID verified."
+    },
+    {
+      "id": "R30",
+      "name": "KRA Tax Compliance Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 95,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "KRA_TAX_COMPLIANCE" },
+        { "fact": "has_national_id", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "KRA iTax compliance/retrieval approved: Original National ID verified."
+    },
+    {
+      "id": "R31",
+      "name": "NTSA Smart DL Renewal Eligibility",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 95,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "NTSA_DL_RENEW" },
+        { "fact": "has_national_id", "op": "==", "value": true },
+        { "fact": "has_old_dl", "op": "==", "value": true },
+        { "fact": "has_ecitizen_account", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "NTSA Smart DL renewal verified: National ID, previous DL, and eCitizen account present."
+    },
+    {
+      "id": "R32",
+      "name": "DCI Good Conduct Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 95,
+      "cf": 0.95,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "DCI_GOOD_CONDUCT" },
+        { "fact": "has_national_id", "op": "==", "value": true },
+        { "fact": "has_ecitizen_account", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "DCI biometric capture ready: Original National ID and eCitizen profile verified."
+    },
+    {
+      "id": "R33",
+      "name": "SHA Health Registration Eligibility Verification",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 94,
+      "cf": 0.94,
+      "conditions": [
+        { "fact": "service_goal", "op": "==", "value": "SHA_HEALTH_REG" },
+        { "fact": "has_national_id", "op": "==", "value": true }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "ELIGIBLE" },
+      "explanation": "SHA member registration ready: Original National ID verified."
+    },
+    {
+      "id": "R34",
+      "name": "Generic Missing National ID Block for Agency Services",
+      "category": "ELIGIBILITY_CHECK",
+      "priority": 96,
+      "cf": -0.94,
+      "conditions": [
+        { "fact": "has_national_id", "op": "==", "value": false }
+      ],
+      "conclusion": { "fact": "eligibility_status", "value": "BLOCKED" },
+      "explanation": "Negative constraint: Original National ID is required to transact at KRA, NTSA, DCI, or SHA desks."
+    }
+  ]
+}

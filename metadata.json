@@ -1,0 +1,6 @@
+{
+  "name": "Huduma Centre Bilingual 3D NLP Kiosk",
+  "description": "Self-contained browser-native Kiswahili-English NLP and Backward-Chaining Expert System with a live 3D A-Frame Huduma Centre service hall and explainable reasoning HUD.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
